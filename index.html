@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Velora Skin Lab — Clinical skincare, calmly explained.</title><meta name="description" content="A complete skincare storefront with a guided routine quiz, ingredient transparency, bundle building and a working basket — ready for a buyer to rebran"/></head><body>
+<header><div class="nav"><a class="brand" id="brand-name" href="#top">Brand</a>
+<button class="chip" id="menu" aria-label="Toggle menu">Menu</button>
+<nav id="main-nav"><a href="#catalogue-section">Explore</a><a href="#features-section">Features</a><a href="#calculator">Calculator</a><a href="#packages-section">Packages</a><a href="#faq">FAQ</a><a href="#enquiry-section">Enquire</a></nav>
+<button class="basket-btn" id="basket-open">Basket (<span id="basket-count">0</span>)</button></div></header>
+<main id="top">
+<section class="hero"><div class="wrap"><p class="kicker" id="kicker"></p><h1 id="hero-title"></h1><p class="lede" id="hero-lede"></p>
+<div class="actions"><a class="btn" href="#catalogue-section">Explore the catalogue</a><a class="btn ghost" href="#enquiry-section">Book / enquire</a></div></div></section>
+<div class="marquee" id="marquee" aria-hidden="true"></div>
+<section id="catalogue-section"><div class="wrap"><p class="kicker">Catalogue</p><h2>Explore, compare, add to basket</h2>
+<div class="toolbar" id="filters"></div>
+<div class="toolbar"><input id="search" type="search" placeholder="Search the catalogue…" aria-label="Search"/>
+<select id="sort" aria-label="Sort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
+<div class="grid" id="catalogue"></div>
+<div class="result" id="detail-wrap" style="margin-top:26px"><div id="detail"></div></div></div></section>
+<section id="features-section"><div class="wrap"><p class="kicker">Why it works</p><h2>Built like a product, not a poster</h2><div class="grid" id="features"></div></div></section>
+<section id="calculator"><div class="wrap split"><div><p class="kicker">Interactive tool</p><h2>Routine cost planner</h2>
+<p>Move the sliders — the estimate updates instantly. Every number here is driven by the editable data file, so a buyer can retune it for their own market.</p></div>
+<div class="card"><label>Products in your routine <input id="calc-a" type="range" min="1" max="100" value="12"/></label>
+<label style="margin-top:18px">Weeks each product lasts <input id="calc-b" type="range" min="1" max="52" value="6"/></label>
+<div class="result" id="calc-out" style="margin-top:20px"></div></div></div></section>
+<section id="packages-section"><div class="wrap"><p class="kicker">Packages</p><h2>Simple, honest pricing</h2>
+<label class="toggle"><input type="checkbox" id="annual" style="width:auto"/> Annual billing (two months free)</label>
+<div class="grid" id="packages"></div></div></section>
+<section id="faq"><div class="wrap"><p class="kicker">Questions</p><h2>Everything buyers ask first</h2><div id="faqs"></div></div></section>
+<section id="enquiry-section"><div class="wrap split"><div><p class="kicker">Get started</p><h2>Book, enquire, or ask anything</h2>
+<p id="contact-line"></p><p>The form validates in the browser and produces a clear confirmation summary. Connect it to email, a CRM or a booking system when you go live.</p>
+<div class="result" id="enquiry-result">Your confirmation summary will appear here.</div></div>
+<form id="enquiry" class="card" novalidate>
+<label>Your name <input name="name" required autocomplete="name"/></label>
+<label>Email <input name="email" type="email" required autocomplete="email"/></label>
+<label>Phone <input name="phone" type="tel" autocomplete="tel"/></label>
+<label>I am interested in <select name="interest"><option>Cleanse</option><option>Treat</option><option>Moisturise</option><option>Protect</option><option>General enquiry</option></select></label>
+<label>Preferred date <input name="date" type="date"/></label>
+<label>Message <textarea name="message" rows="4" placeholder="Tell us what you need…"></textarea></label>
+<button class="btn" type="submit">Send enquiry</button></form></div></section>
+</main>
+<footer><div class="wrap"><h2>Velora Skin Lab</h2><p>An original, rebrand-ready website. Change the name, prices and details in one data file and make it yours.</p>
+<p><a href="#catalogue-section">Catalogue</a> · <a href="#packages-section">Packages</a> · <a href="#enquiry-section">Enquire</a></p>
+<p><small>Demonstration brand created for portfolio purposes. No real orders are processed.</small></p></div></footer>
+<div class="drawer" id="drawer" role="dialog" aria-label="Basket"><div class="drawer-panel">
+<button class="chip" id="basket-close">Close ✕</button><h2>Your basket</h2><div id="basket-items"></div>
+<div class="result" id="basket-total" style="margin:20px 0"></div>
+<form id="checkout"><label>Name <input required autocomplete="name"/></label>
+<label>Email <input type="email" required autocomplete="email"/></label>
+<button class="btn" type="submit">Create order summary</button></form></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script type="module" src="/src/main.ts"></script></body></html>
