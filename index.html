@@ -1,49 +1,223 @@
 <!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Velora Skin Lab — Clinical skincare, calmly explained.</title><meta name="description" content="A complete skincare storefront with a guided routine quiz, ingredient transparency, bundle building and a working basket — ready for a buyer to rebran"/></head><body>
-<header><div class="nav"><a class="brand" id="brand-name" href="#top">Brand</a>
-<button class="chip" id="menu" aria-label="Toggle menu">Menu</button>
-<nav id="main-nav"><a href="#catalogue-section">Explore</a><a href="#features-section">Features</a><a href="#calculator">Calculator</a><a href="#packages-section">Packages</a><a href="#faq">FAQ</a><a href="#enquiry-section">Enquire</a></nav>
-<button class="basket-btn" id="basket-open">Basket (<span id="basket-count">0</span>)</button></div></header>
-<main id="top">
-<section class="hero"><div class="wrap"><p class="kicker" id="kicker"></p><h1 id="hero-title"></h1><p class="lede" id="hero-lede"></p>
-<div class="actions"><a class="btn" href="#catalogue-section">Explore the catalogue</a><a class="btn ghost" href="#enquiry-section">Book / enquire</a></div></div></section>
-<div class="marquee" id="marquee" aria-hidden="true"></div>
-<section id="catalogue-section"><div class="wrap"><p class="kicker">Catalogue</p><h2>Explore, compare, add to basket</h2>
-<div class="toolbar" id="filters"></div>
-<div class="toolbar"><input id="search" type="search" placeholder="Search the catalogue…" aria-label="Search"/>
-<select id="sort" aria-label="Sort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
-<div class="grid" id="catalogue"></div>
-<div class="result" id="detail-wrap" style="margin-top:26px"><div id="detail"></div></div></div></section>
-<section id="features-section"><div class="wrap"><p class="kicker">Why it works</p><h2>Built like a product, not a poster</h2><div class="grid" id="features"></div></div></section>
-<section id="calculator"><div class="wrap split"><div><p class="kicker">Interactive tool</p><h2>Routine cost planner</h2>
-<p>Move the sliders — the estimate updates instantly. Every number here is driven by the editable data file, so a buyer can retune it for their own market.</p></div>
-<div class="card"><label>Products in your routine <input id="calc-a" type="range" min="1" max="100" value="12"/></label>
-<label style="margin-top:18px">Weeks each product lasts <input id="calc-b" type="range" min="1" max="52" value="6"/></label>
-<div class="result" id="calc-out" style="margin-top:20px"></div></div></div></section>
-<section id="packages-section"><div class="wrap"><p class="kicker">Packages</p><h2>Simple, honest pricing</h2>
-<label class="toggle"><input type="checkbox" id="annual" style="width:auto"/> Annual billing (two months free)</label>
-<div class="grid" id="packages"></div></div></section>
-<section id="faq"><div class="wrap"><p class="kicker">Questions</p><h2>Everything buyers ask first</h2><div id="faqs"></div></div></section>
-<section id="enquiry-section"><div class="wrap split"><div><p class="kicker">Get started</p><h2>Book, enquire, or ask anything</h2>
-<p id="contact-line"></p><p>The form validates in the browser and produces a clear confirmation summary. Connect it to email, a CRM or a booking system when you go live.</p>
-<div class="result" id="enquiry-result">Your confirmation summary will appear here.</div></div>
-<form id="enquiry" class="card" novalidate>
-<label>Your name <input name="name" required autocomplete="name"/></label>
-<label>Email <input name="email" type="email" required autocomplete="email"/></label>
-<label>Phone <input name="phone" type="tel" autocomplete="tel"/></label>
-<label>I am interested in <select name="interest"><option>Cleanse</option><option>Treat</option><option>Moisturise</option><option>Protect</option><option>General enquiry</option></select></label>
-<label>Preferred date <input name="date" type="date"/></label>
-<label>Message <textarea name="message" rows="4" placeholder="Tell us what you need…"></textarea></label>
-<button class="btn" type="submit">Send enquiry</button></form></div></section>
+<title>Velora Skin Lab — Less, but better</title><meta name="description" content="Velora is a small skincare laboratory making three considered formulas for skin that has had enough of noise."/><meta name="robots" content="index, follow"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Velora Skin Lab — Less, but better"/>
+<meta property="og:description" content="Velora is a small skincare laboratory making three considered formulas for skin that has had enough of noise."/>
+<meta property="og:image" content="https://veloraskinlab.in/og.jpg"/><meta property="og:url" content="https://veloraskinlab.in/"/><meta name="theme-color" content="#2c2a22"/><link rel="canonical" href="https://veloraskinlab.in/"/><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%232c2a22%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-family=%27Georgia%27 font-size=%2736%27 fill=%27%23f5efe4%27 text-anchor=%27middle%27%3EV%3C/text%3E%3C/svg%3E"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Velora Skin Lab — Less, but better"/>
+<meta name="twitter:description" content="Velora is a small skincare laboratory making three considered formulas for skin that has had enough of noise."/>
+<meta name="twitter:image" content="https://veloraskinlab.in/og.jpg"/>
+<link rel="manifest" href="./manifest.webmanifest"/>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+</head>
+<body>
+<a class="skip-link" href="#top">Skip to content</a>
+<div class="announce">Complimentary shipping over £60 · Formulated in small batches</div>
+<header class="nav"><nav><a href="#formulas">Formulas</a><a href="#ritual">Ritual</a><a href="#index">Index</a><a href="#refill">Refill calendar</a></nav>
+<a class="wordmark" href="#top">VELORA</a>
+<button class="bag-btn" id="bag-open" type="button" aria-haspopup="dialog" aria-controls="drawer" aria-expanded="false">Bag (<span id="bag-count">0</span>)</button></header>
+<main id="top" tabindex="-1">
+<section class="hero">
+ <p class="vertical left">Skin Lab — Batch N° 12</p><p class="vertical right">Est. 2021 · Copenhagen</p>
+ <p class="eyebrow center">Three formulas. Nothing else.</p>
+ <h1>Less,<br/><em>but better.</em></h1>
+ <div class="stage" id="stage" aria-label="Velora serum photograph, move pointer to tilt">
+  <div class="tilt" id="tilt">
+   <figure class="layer photo"><img src="./src/assets/serum.jpg" data-img="serum" width="1100" height="1375" fetchpriority="high" alt="Frosted glass serum bottle on travertine in morning light"/ loading="lazy" decoding="async"></figure>
+   <div class="layer tag"><span>N° 01</span><strong>Renewal Serum</strong><small>£68 — 30 ml</small>
+   <button type="button" data-add="Renewal Serum">Add to bag</button></div>
+   <div class="layer disc">pH<br/>5.5</div>
+  </div>
+ </div>
+ <p class="lede center">Velora began with a refusal: no twelve-step routines, no fragrance theatre, no promises a cream cannot keep. Three formulas, made slowly, explained plainly.</p>
+ <div class="center"><a class="btn dark" href="#formulas">Shop the three</a> <a class="btn ghost" href="#ritual">The ritual</a></div>
+</section>
+
+<section class="statement reveal"><p>“Skin does not need more.<br/><em>It needs less, done properly.”</em></p>
+<small>— Dr. Ines Velora, founder &amp; formulator</small></section>
+
+<section id="formulas" class="formulas">
+ <div class="head reveal"><p class="eyebrow">The complete range</p><h2>Everything we make,<br/><em>on one page.</em></h2></div>
+ <div id="products">
+ <article class="product reveal"><figure class="product-photo"><img data-product-img="velora-renewal-serum" src="./src/assets/product-serum.jpg" alt="Renewal Serum frosted glass bottle with stone cap on travertine" width="880" height="1100" loading="lazy" decoding="async"/><figcaption>N° 01</figcaption></figure><div><p class="role">Treat — evening</p><h3>Renewal Serum</h3><p>A water-light serum built around encapsulated retinal and panthenol. It works while you sleep and asks nothing of you while you are awake.</p><ul><li>Encapsulated retinal 0.1%</li><li>Panthenol 5%</li><li>Fragrance-free, pH 5.5</li></ul></div><div class="buy"><span class="price" data-price>£68</span><small>30 ml · refill £54</small><button class="btn dark" type="button" data-add="Renewal Serum">Add to bag</button></div></article>
+ <article class="product reveal"><figure class="product-photo"><img data-product-img="velora-barrier-cream" src="./src/assets/product-cream.jpg" alt="Barrier Cream frosted glass jar with stone lid on cream silk" width="880" height="1100" loading="lazy" decoding="async"/><figcaption>N° 02</figcaption></figure><div><p class="role">Seal — morning &amp; evening</p><h3>Barrier Cream</h3><p>Ceramides in a whipped, non-greasy cream that behaves like a second, calmer skin. The jar in every photograph we have ever taken.</p><ul><li>Ceramide NP + cholesterol</li><li>Squalane, olive-derived</li><li>Refillable glass jar</li></ul></div><div class="buy"><span class="price" data-price>£54</span><small>50 ml · refill £40</small><button class="btn dark" type="button" data-add="Barrier Cream">Add to bag</button></div></article>
+ <article class="product reveal"><figure class="product-photo"><img data-product-img="velora-milk-cleanser" src="./src/assets/product-cleanser.jpg" alt="Milk Cleanser frosted glass pump bottle on travertine" width="880" height="1100" loading="lazy" decoding="async"/><figcaption>N° 03</figcaption></figure><div><p class="role">Cleanse — lukewarm water</p><h3>Milk Cleanser</h3><p>A milk that dissolves the day without stripping it. No foam, no squeak, no tight feeling afterwards — that feeling was never cleanliness.</p><ul><li>Oat + allantoin</li><li>No surfactant foam</li><li>Safe around the eyes</li></ul></div><div class="buy"><span class="price" data-price>£38</span><small>150 ml · refill £24</small><button class="btn dark" type="button" data-add="Milk Cleanser">Add to bag</button></div></article>
+</div>
+</section>
+
+<section id="ritual" class="ritual">
+ <figure class="ritual-photo reveal"><img src="./src/assets/ritual.jpg" data-img="ritual" data-parallax="0.07" width="1100" height="1375" loading="lazy" alt="Hands applying cream over cream silk and sage linen"/ decoding="async">
+ <figcaption>The evening ritual — ninety seconds, no mirror required.</figcaption></figure>
+ <div class="ritual-copy reveal"><p class="eyebrow">The ritual</p><h2>Ninety seconds,<br/><em>twice a day.</em></h2>
+ <ol class="steps">
+  <li><span>01</span><div><h3>Cleanse, lukewarm</h3><p>Water first, cleanser second. Hot water is the enemy of a calm barrier.</p></div></li>
+  <li><span>02</span><div><h3>Serum on damp skin</h3><p>Three drops, pressed — never rubbed — into skin that is still slightly wet.</p></div></li>
+  <li><span>03</span><div><h3>Seal, then stop</h3><p>One layer of cream. Then put the jars away and get on with your evening.</p></div></li>
+ </ol>
+ <div class="routine-builder"><h3>Build your ritual</h3><p>Tell us your skin today; we will assemble the order.</p>
+ <div class="chips" id="skin-chips">
+  <button type="button" data-skin="dry" class="on" aria-pressed="true">Dry &amp; tight</button>
+  <button type="button" data-skin="sensitive" aria-pressed="false">Sensitive</button>
+  <button type="button" data-skin="dull" aria-pressed="false">Dull</button>
+  <button type="button" data-skin="combination" aria-pressed="false">Combination</button></div>
+ <p class="routine-out" id="routine-out" role="status">Pick how your skin feels today and we will compose your ninety-second ritual.</p>
+ <button class="btn dark" id="routine-add" type="button">Add this ritual to bag</button></div>
+ </div>
+</section>
+
+<section id="refill" class="refill reveal">
+ <div class="head"><p class="eyebrow">The refill calendar</p><h2>Never run<br/><em>dry mid-ritual.</em></h2>
+ <p class="refill-lede">Tell us which formula is on your shelf and how faithfully you use it. Velora works out the day the bottle ends, the day to order its refill, and what keeping the bottle saves you across a year.</p></div>
+ <div class="refill-grid">
+  <figure class="refill-photo"><img id="refill-img" src="./src/assets/product-serum.jpg" alt="Renewal Serum frosted glass bottle with stone cap on travertine" loading="lazy"/ decoding="async">
+  <figcaption id="refill-caption">N° 01 — Renewal Serum, 30 ml</figcaption></figure>
+  <div class="refill-panel">
+   <div class="chips" id="refill-chips" role="group" aria-label="Choose a formula"></div>
+   <div class="refill-stepper"><span id="refill-use-label">Applications a day</span>
+     <button type="button" id="refill-minus" aria-label="Use it less often">−</button>
+     <strong id="refill-uses-out">1</strong>
+     <button type="button" id="refill-plus" aria-label="Use it more often">+</button></div>
+   <label class="refill-date">Bottle opened on<input type="date" id="refill-start"/></label>
+   <dl class="refill-stats" id="refill-stats" aria-live="polite"></dl>
+   <p class="refill-summary" id="refill-summary" aria-live="polite"></p>
+   <button class="btn dark" type="button" id="refill-add">Add the refill to bag</button>
+  </div>
+ </div>
+</section>
+
+<section class="gallery-section">
+ <div class="head reveal"><p class="eyebrow">From the lab bench</p><h2>Drag through<br/><em>the light.</em></h2></div>
+ <div class="gallery" id="gallery" tabindex="0" aria-label="Draggable gallery">
+  <div class="track" id="track">
+   <figure class="panel"><img src="./src/assets/serum.jpg" data-img="serum" width="1100" height="1375" loading="lazy" alt="Serum on travertine" draggable="false"/ decoding="async"><figcaption><span>01</span> Morning light, batch twelve</figcaption></figure>
+   <figure class="panel tall"><img src="./src/assets/ritual.jpg" data-img="ritual" width="1100" height="1375" loading="lazy" alt="Cream ritual" draggable="false"/ decoding="async"><figcaption><span>02</span> Texture, unretouched</figcaption></figure>
+   <figure class="panel"><img src="./src/assets/detail-serum.jpg" data-img="detail" width="814" height="880" loading="lazy" alt="Detail of frosted glass and stone" draggable="false"/ decoding="async"><figcaption><span>03</span> Frosted glass, stone cap</figcaption></figure>
+   <figure class="panel end"><div><p class="eyebrow">Refills</p><h3>Keep the bottle.<br/><em>Refill the rest.</em></h3><p>Every formula refills for £14 less, forever.</p><a class="btn ghost" href="#formulas">See formulas</a></div></figure>
+  </div></div>
+ <div class="gallery-controls"><button id="g-prev" type="button" aria-label="Previous">←</button><span id="g-index">01 / 04</span><button id="g-next" type="button" aria-label="Next">→</button></div>
+</section>
+
+<section id="index" class="index reveal">
+ <div class="head"><p class="eyebrow">Ingredient index</p><h2>Every ingredient,<br/><em>accounted for.</em></h2></div>
+ <div class="index-list" id="index-list"></div>
+ <div class="numbers">
+  <div><strong data-count="3">3</strong><span>formulas, total</span></div>
+  <div><strong data-count="0">0</strong><span>fragrance, ever</span></div>
+  <div><strong data-count="2">2</strong><span>rituals a day, ninety seconds each</span></div>
+  <div><strong data-count="14">14</strong><span>£ saved per refill</span></div>
+ </div><p class="fineprint">Refills are available for every formula, for as long as you keep the bottle.</p>
+</section>
+<section class="flow-diagram reveal" aria-label="A ritual, measured."><p class="eyebrow">From lab to skin</p><h2>A ritual, measured.</h2><svg class="flow-line" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M10 20 C 250 -10, 420 50, 500 20 S 800 -10, 990 20" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="125" cy="14" r="5" fill="currentColor"/><circle cx="375" cy="26" r="5" fill="currentColor"/><circle cx="625" cy="14" r="5" fill="currentColor"/><circle cx="875" cy="26" r="5" fill="currentColor"/></svg><ol class="flow-steps"><li><span>01</span><h3>Assess</h3><p>Skin read before formula.</p></li><li><span>02</span><h3>Blend</h3><p>Small batches, dated.</p></li><li><span>03</span><h3>Apply</h3><p>Three steps, morning and night.</p></li><li><span>04</span><h3>Review</h3><p>Progress checked, formula tuned.</p></li></ol></section>
 </main>
-<footer><div class="wrap"><h2>Velora Skin Lab</h2><p>An original, rebrand-ready website. Change the name, prices and details in one data file and make it yours.</p>
-<p><a href="#catalogue-section">Catalogue</a> · <a href="#packages-section">Packages</a> · <a href="#enquiry-section">Enquire</a></p>
-<p><small>Demonstration brand created for portfolio purposes. No real orders are processed.</small></p></div></footer>
-<div class="drawer" id="drawer" role="dialog" aria-label="Basket"><div class="drawer-panel">
-<button class="chip" id="basket-close">Close ✕</button><h2>Your basket</h2><div id="basket-items"></div>
-<div class="result" id="basket-total" style="margin:20px 0"></div>
-<form id="checkout"><label>Name <input required autocomplete="name"/></label>
-<label>Email <input type="email" required autocomplete="email"/></label>
-<button class="btn" type="submit">Create order summary</button></form></div></div>
-<div class="toast" id="toast" role="status"></div>
-<script type="module" src="/src/main.ts"></script></body></html>
+<footer><p class="wordmark big-mark">VELORA</p>
+<p>Skin Lab · Refill-first · Fragrance-free<br/>Bredgade 24, Copenhagen · Mon–Sat 10:00–18:00<br/><a href="mailto:hello@veloraskinlab.in">hello@veloraskinlab.in</a> · Replies within one working day<br/><a href="#formulas">Formulas</a> · <a href="#ritual">Ritual</a> · <a href="#index">Index</a><br/>© 2026 Velora Skin Lab. Refill-first, always.</p></footer>
+
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Shopping bag" inert>
+ <div class="drawer-head"><h2>Your bag</h2><button id="bag-close" type="button">Close</button></div>
+ <div id="bag-items"></div>
+ <label class="ship">Delivery<select id="ship"><option value="0">Standard — free over £60, else £4.95</option><option value="9">Express — £9.00</option></select></label>
+ <div class="drawer-total" id="bag-total"></div>
+ <form id="checkout" novalidate><label class="lf-hp" aria-hidden="true">Leave this field empty<input type="text" name="website_url_hp" tabindex="-1" autocomplete="off"></label><label>Name<input name="name" autocomplete="name" required/></label>
+ <label>Email<input name="email" type="email" autocomplete="email" required/></label>
+ <button class="btn dark wide" type="submit">Place order</button></form>
+ <p class="form-msg" id="bag-msg" role="status"></p></aside>
+<div class="scrim" id="scrim"></div><div class="toast" id="toast" role="status"></div>
+<script type="module" src="/src/main.ts"></script><noscript><p style="padding:1rem;text-align:center">This experience needs JavaScript for booking, galleries and live pricing. Please enable JavaScript, or contact us by email and we will help directly.</p></noscript>
+<!--MOTION-LAYER-V1-->
+<style id="motion-layer-v1">
+html{scroll-behavior:smooth}html,body{overflow-x:clip!important}
+#m-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:99999;background:linear-gradient(90deg,#d4af37,#fff2b0,#d4af37);box-shadow:0 0 12px #d4af3788;pointer-events:none}
+.m-reveal{opacity:0;transform:translateY(34px) rotateX(6deg);transform-origin:50% 100%;transition:opacity .85s cubic-bezier(.22,1,.36,1),transform .85s cubic-bezier(.22,1,.36,1);will-change:opacity,transform}
+.m-reveal.m-in{opacity:1;transform:none}
+.m-hero-in{animation:mHero 1.1s cubic-bezier(.22,1,.36,1) both}
+@keyframes mHero{from{opacity:0;transform:translateY(44px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(0 0 0 0)}}
+.m-particle{position:absolute;border-radius:50%;background:radial-gradient(circle,#ffe9a8,#d4af3700 70%);pointer-events:none;animation:mFloat linear infinite;z-index:1}
+@keyframes mFloat{0%{transform:translateY(20px);opacity:0}15%{opacity:.9}100%{transform:translateY(-46vh);opacity:0}}
+.m-tilt{transition:transform .35s cubic-bezier(.22,1,.36,1);transform-style:preserve-3d;position:relative}
+.m-tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 48%,transparent 62%);transform:translateX(-120%);transition:transform .8s ease;pointer-events:none;overflow:hidden}
+.m-tilt:hover::after{transform:translateX(120%)}
+a[class*="btn"],button[class*="btn"],a[class*="cta"],button{position:relative;overflow:hidden}
+a[class*="btn"]::before,button[class*="btn"]::before,a[class*="cta"]::before{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:mShine 3.6s ease-in-out infinite;pointer-events:none}
+@keyframes mShine{0%,55%{left:-80%}85%,100%{left:130%}}
+img.m-zoom{transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
+img.m-zoom:hover{transform:scale(1.06)}
+.m-gallery{transition:transform .3s ease-out;will-change:transform}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.m-reveal{opacity:1;transform:none;transition:none}.m-hero-in,.m-particle,a[class*="btn"]::before{animation:none!important}.m-particle{display:none}}
+</style>
+<script id="motion-layer-v1-js">
+(function(){if(window.__motionLayerV1)return;window.__motionLayerV1=1;
+var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var bar=document.createElement('div');bar.id='m-progress';document.body.appendChild(bar);
+addEventListener('scroll',function(){var h=document.documentElement;bar.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-innerHeight)*100)+'%';},{passive:true});
+var h1=document.querySelector('h1');if(h1&&!reduced)h1.classList.add('m-hero-in');
+// floating particles in first section/header
+var hero=document.querySelector('section,header,main');if(hero&&!reduced){if(getComputedStyle(hero).position==='static')hero.style.position='relative';for(var i=0;i<22;i++){var p=document.createElement('span');p.className='m-particle';var s=4+Math.random()*10;p.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(Math.random()*96)+'%;bottom:'+(Math.random()*30)+'%;animation-duration:'+(5+Math.random()*7)+'s;animation-delay:'+(-Math.random()*8)+'s';hero.appendChild(p);}}
+// scroll reveal stagger
+var sel='h2,h3,section article,article,.card,[class*="card"],[class*="tile"],figure,li';
+var els=[].slice.call(document.querySelectorAll(sel)).filter(function(e){return e.offsetParent!==null&&e.getBoundingClientRect().height>0;}).slice(0,220);
+if(reduced){els.forEach(function(e){e.classList.add('m-in')});}
+else{els.forEach(function(e,i){e.classList.add('m-reveal');e.style.transitionDelay=((i%6)*70)+'ms';});
+var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('m-in');io.unobserve(x.target);}});},{threshold:.08,rootMargin:'0px 0px -4% 0px'});
+els.forEach(function(e){io.observe(e);});
+setTimeout(function(){els.forEach(function(e){var r=e.getBoundingClientRect();if(r.top<innerHeight)e.classList.add('m-in');});},1600);}
+// parallax hero images + gallery zoom/skew
+var imgs=[].slice.call(document.querySelectorAll('img'));imgs.forEach(function(im){im.classList.add('m-zoom');});
+var heroImgs=imgs.slice(0,3);
+if(!reduced){var tick=false;addEventListener('scroll',function(){if(tick)return;tick=true;requestAnimationFrame(function(){heroImgs.forEach(function(im){var r=im.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)im.style.translate='0 '+Math.max(-24,Math.min(24,(innerHeight/2-r.top-innerHeight/2)*.04))+'px';});tick=false;});},{passive:true});}
+document.querySelectorAll('[class*="gallery"],[class*="rail"],[class*="track"],[class*="marquee"]').forEach(function(g){g.classList.add('m-gallery');var last=g.scrollLeft||0;g.addEventListener('scroll',function(){var v=(g.scrollLeft-last);last=g.scrollLeft;g.style.transform='skewX('+Math.max(-3,Math.min(3,-v*.06))+'deg)';clearTimeout(g._mt);g._mt=setTimeout(function(){g.style.transform='';},140);},{passive:true});});
+// counters (pure numeric leaf text only)
+document.querySelectorAll('strong,b,span,div,p').forEach(function(e){if(e.children.length)return;var t=(e.textContent||'').trim();var m=t.match(/^([\d,]{1,7})(\+|%|k|K)?$/);if(!m)return;var target=parseInt(m[1].replace(/,/g,''),10);if(!target||target>999999)return;var suffix=m[2]||'';var done=false;var o=new IntersectionObserver(function(en){if(en[0].isIntersecting&&!done){done=true;o.disconnect();if(reduced){e.textContent=t;return;}var st=performance.now();(function step(n){var k=Math.min(1,(n-st)/1400);k=1-Math.pow(1-k,3);e.textContent=Math.round(target*k).toLocaleString('en-IN')+suffix;if(k<1)requestAnimationFrame(step);else e.textContent=t;})(st);}});o.observe(e);});
+// card tilt (pointer only)
+if(!reduced){var tiltEls=document.querySelectorAll('article,.card,[class*="card"],[class*="panel"],[class*="product"],[class*="plan"]');if(!tiltEls.length)tiltEls=document.querySelectorAll('section>div,main>div');tiltEls.forEach(function(c){c.classList.add('m-tilt');c.addEventListener('pointermove',function(ev){var r=c.getBoundingClientRect();var x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;c.style.transform='perspective(900px) rotateY('+(x*8)+'deg) rotateX('+(-y*8)+'deg) translateY(-4px)';});c.addEventListener('pointerleave',function(){c.style.transform='';});});}
+// magnetic CTA
+if(!reduced){document.querySelectorAll('a[class*="btn"],a[class*="cta"],button[class*="btn"]').forEach(function(b){b.addEventListener('pointermove',function(ev){var r=b.getBoundingClientRect();b.style.translate=((ev.clientX-r.left-r.width/2)*.18)+'px '+((ev.clientY-r.top-r.height/2)*.28)+'px';});b.addEventListener('pointerleave',function(){b.style.translate='';});});}
+// modal / FAQ morph + marquee
+document.querySelectorAll('details,[class*="faq"],[class*="accordion"]').forEach(function(f){f.classList.add('m-faq');f.addEventListener('click',function(){f.animate([{transform:'scale(.995)'},{transform:'scale(1)'}],{duration:320,easing:'cubic-bezier(.22,1,.36,1)'});});});
+document.querySelectorAll('dialog,[class*="modal"],[class*="dialog"],[class*="lightbox"],[class*="drawer"],[class*="sheet"]').forEach(function(m){m.classList.add('m-modal');new MutationObserver(function(){if(m.open||m.classList.contains('open')||m.classList.contains('active')||getComputedStyle(m).display!=='none')m.animate([{opacity:0,transform:'translateY(26px) scale(.97)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.22,1,.36,1)'});}).observe(m,{attributes:true,attributeFilter:['open','class','style']});});
+document.querySelectorAll('[class*="marquee"],[class*="ticker"]').forEach(function(m){m.classList.add('m-marquee');if(!reduced&&m.children.length)m.animate([{transform:'translateX(0)'},{transform:'translateX(-2%)'}],{duration:6000,direction:'alternate',iterations:Infinity,easing:'ease-in-out'});});
+
+})();
+</script>
+<!--/MOTION-LAYER-V1-->
+<nav id="lf-legal" aria-label="Legal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a></nav>
+
+<!-- launch-fix-v1 -->
+<style id="launch-fix-style">
+:focus-visible{outline:3px solid #d9b45b;outline-offset:3px}
+#lf-cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:99999;background:#10251e;color:#f5eedd;border:1px solid #d9b45b;border-radius:16px;padding:16px 18px;font:15px/1.5 system-ui,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.35);display:none;max-width:680px;margin:auto}
+#lf-cookie a{color:#f0cd78}#lf-cookie button{margin:10px 8px 0 0;padding:10px 18px;border-radius:999px;border:1px solid #d9b45b;cursor:pointer;font-weight:700}
+#lf-cookie .lf-accept{background:#d9b45b;color:#10251e}#lf-cookie .lf-decline{background:transparent;color:#f5eedd}
+#lf-legal{padding:22px 16px;text-align:center;font:14px system-ui,sans-serif}
+#lf-legal a{margin:0 10px}
+.lf-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<div id="lf-cookie" role="dialog" aria-label="Cookie consent"><strong>Cookies</strong><br>We use essential storage for site preferences. Read our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms</a>.<br><button type="button" class="lf-accept" id="lf-accept">Accept</button><button type="button" class="lf-decline" id="lf-decline">Decline</button></div>
+<script id="launch-fix-script">
+(function(){
+  // Analytics hook: owner sets a real ID here at deploy time. No ID is invented.
+  window.__ANALYTICS_ID__ = window.__ANALYTICS_ID__ || null;
+  var box=document.getElementById('lf-cookie');
+  try{
+    if(box && !localStorage.getItem('lf-cookie-consent')) box.style.display='block';
+    function set(v){try{localStorage.setItem('lf-cookie-consent',v)}catch(e){} if(box)box.style.display='none';}
+    var a=document.getElementById('lf-accept'), d=document.getElementById('lf-decline');
+    if(a)a.addEventListener('click',function(){set('accepted')});
+    if(d)d.addEventListener('click',function(){set('declined')});
+  }catch(e){ if(box)box.style.display='block'; }
+  document.querySelectorAll('form').forEach(function(f){
+    f.addEventListener('submit',function(ev){
+      var hp=f.querySelector('[name="website_url_hp"]');
+      if(hp && hp.value){ev.preventDefault();return;}
+      var bad=null;
+      f.querySelectorAll('[required]').forEach(function(el){ if(!bad && !String(el.value||'').trim()) bad=el; });
+      var em=f.querySelector('input[type="email"]');
+      if(!bad && em && em.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value)) bad=em;
+      if(bad){ev.preventDefault();bad.focus();bad.setAttribute('aria-invalid','true');}
+    });
+  });
+})();
+</script>
+
+</body></html>
